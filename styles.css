@@ -1,0 +1,204 @@
+/* Root variables */
+:root {
+  --gradient-start: hsl(280, 85%, 70%);
+  --gradient-mid: hsl(330, 85%, 65%);
+  --gradient-end: hsl(200, 90%, 55%);
+  --orb-primary: hsla(280, 85%, 70%, 0.25);
+  --orb-secondary: hsla(200, 90%, 60%, 0.25);
+  --orb-accent: hsla(160, 85%, 60%, 0.25);
+  --card-blur: blur(18px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #040308;
+  color: #fff;
+  min-height: 100vh;
+  margin: 0;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body.loaded .animate-on-load {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-section {
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 60%);
+  padding: 4rem 1rem;
+}
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  background-image: url("./src/assets/davinci-background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.12;
+  filter: saturate(0.6);
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-mid), var(--gradient-end));
+  background-size: 200% 200%;
+  opacity: 0.45;
+  animation: gradient-shift 10s ease infinite;
+}
+
+.hero-content {
+  max-width: 960px;
+  margin: 0 auto;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, var(--gradient-start), var(--gradient-mid), var(--gradient-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gradient {
+  background-image: linear-gradient(120deg, var(--gradient-start), var(--gradient-end));
+  border: none;
+  color: #090510;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+.btn-gradient:hover,
+.btn-gradient:focus-visible {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 18px 35px rgba(99, 102, 241, 0.35);
+  color: #06030c;
+}
+
+.floating-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: float 7s ease-in-out infinite;
+}
+
+.orb-primary {
+  top: 12%;
+  left: 5%;
+  width: 180px;
+  height: 180px;
+  background: var(--orb-primary);
+}
+
+.orb-secondary {
+  bottom: 18%;
+  right: 8%;
+  width: 220px;
+  height: 220px;
+  background: var(--orb-secondary);
+  animation-delay: 2s;
+}
+
+.orb-accent {
+  top: 50%;
+  right: 32%;
+  width: 140px;
+  height: 140px;
+  background: var(--orb-accent);
+  animation-delay: 4s;
+}
+
+.info-card {
+  backdrop-filter: var(--card-blur);
+  border-radius: 1.5rem;
+  padding: 2rem 1.75rem;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 20px 40px rgba(8, 7, 21, 0.2);
+}
+
+.info-card:hover,
+.info-card:focus-within {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 28px 55px rgba(8, 7, 21, 0.3);
+}
+
+.icon-wrapper {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: #0b0617;
+  backdrop-filter: blur(6px);
+}
+
+.gradient-ring {
+  background-image: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  box-shadow: 0 15px 30px rgba(99, 102, 241, 0.35);
+}
+
+.info-card svg {
+  color: #0b0617;
+}
+
+.small {
+  font-size: 0.925rem;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -20px, 0);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 25px rgba(147, 197, 253, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(165, 180, 252, 0.6);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .display-1 {
+    font-size: clamp(3rem, 8vw, 5rem);
+  }
+
+  .hero-section {
+    padding: 3rem 1.25rem;
+  }
+
+  .info-card {
+    padding: 1.75rem 1.5rem;
+  }
+}
+
